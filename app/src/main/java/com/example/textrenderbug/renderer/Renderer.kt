@@ -2,7 +2,6 @@ package com.example.textrenderbug.renderer
 
 import android.graphics.Bitmap
 import android.graphics.Picture
-import android.util.Log
 import androidx.compose.ui.graphics.Canvas
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
@@ -47,21 +46,10 @@ class Renderer {
         Canvas(this),
         drawCommands.tileSize.toSize(),
       ) {
-        drawCommands.draw
+        drawCommands.draw(this)
       }
     }
     return Bitmap.createBitmap(picture).asImageBitmap()
-
-    //    val bitmap = ImageBitmap(drawCommands.tileSize.width, drawCommands.tileSize.height)
-    //    CanvasDrawScope().draw(
-    //      Density(1f),
-    //      LayoutDirection.Ltr,
-    //      Canvas(bitmap),
-    //      drawCommands.tileSize.toSize(),
-    //    ) {
-    //      drawCommands.draw(this)
-    //    }
-    //    return bitmap
   }
 }
 
