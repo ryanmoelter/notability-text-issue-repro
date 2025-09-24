@@ -31,8 +31,8 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.dp
+import com.example.textrenderbug.renderer.ROW_SIZE
 import com.example.textrenderbug.renderer.Renderer
-import com.example.textrenderbug.renderer.TILE_SIZE
 import com.example.textrenderbug.renderer.TextLayouter
 import com.example.textrenderbug.ui.theme.TextRenderBugTheme
 
@@ -57,23 +57,27 @@ fun RenderText(modifier: Modifier) {
   val textLayouter = remember { TextLayouter(context, density) }
   val renderer = remember { Renderer() }
 
-  var bitmaps: List<ImageBitmap> by remember { mutableStateOf(emptyList()) }
+  var bitmaps: List<List<ImageBitmap>> by remember { mutableStateOf(emptyList()) }
   var texts by remember { mutableStateOf(TEXTS) }
   var textLayoutResults: List<TextLayoutResult> by remember { mutableStateOf(emptyList()) }
 
   LaunchedEffect(texts) {
-    textLayoutResults = texts.map { textLayouter.layoutText(AnnotatedString(it), TILE_SIZE.width) }
+    textLayoutResults = texts.map { textLayouter.layoutText(AnnotatedString(it), ROW_SIZE.width) }
   }
   LaunchedEffect(textLayoutResults) { bitmaps = renderer.renderToBitmaps(this, textLayoutResults) }
 
   Box(modifier = modifier) {
     LazyColumn(modifier = Modifier.fillMaxSize()) {
-      items(bitmaps) { bitmap ->
-        Image(
-          bitmap = bitmap,
-          contentDescription = null,
-          modifier = Modifier.border(1.dp, MaterialTheme.colorScheme.primary),
-        )
+      items(bitmaps) { rowBitmaps ->
+        Row {
+          rowBitmaps.forEach { bitmap ->
+            Image(
+              bitmap = bitmap,
+              contentDescription = null,
+              modifier = Modifier.border(0.5.dp, MaterialTheme.colorScheme.primary),
+            )
+          }
+        }
       }
     }
 
