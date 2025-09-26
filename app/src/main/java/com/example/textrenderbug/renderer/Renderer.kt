@@ -21,7 +21,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.withContext
 
-val ROW_SIZE = IntSize(1200, 500)
+val ROW_SIZE = IntSize(1200, 300)
 const val TILES_PER_ROW = 6
 val TILE_SIZE = IntSize(ROW_SIZE.width / TILES_PER_ROW, ROW_SIZE.height)
 

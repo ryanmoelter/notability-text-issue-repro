@@ -74,7 +74,8 @@ fun RenderText(modifier: Modifier) {
             Image(
               bitmap = bitmap,
               contentDescription = null,
-              modifier = Modifier.border(0.5.dp, MaterialTheme.colorScheme.primary),
+              modifier =
+                Modifier.border(0.5.dp, MaterialTheme.colorScheme.primary.copy(alpha = .3f)),
             )
           }
         }
