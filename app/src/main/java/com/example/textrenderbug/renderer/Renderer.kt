@@ -1,11 +1,8 @@
 package com.example.textrenderbug.renderer
 
-import android.graphics.Bitmap
-import android.graphics.Picture
 import androidx.compose.ui.graphics.Canvas
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.CanvasDrawScope
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.translate
@@ -15,7 +12,6 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.toSize
-import androidx.core.graphics.record
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
@@ -48,18 +44,16 @@ class Renderer {
     }
 
   private fun drawOnBitmap(drawCommands: TileDrawCommands): ImageBitmap {
-    val picture = Picture()
-    picture.record(drawCommands.tileSize.width, drawCommands.tileSize.height) {
-      CanvasDrawScope().draw(
-        Density(1f),
-        LayoutDirection.Ltr,
-        Canvas(this),
-        drawCommands.tileSize.toSize(),
-      ) {
-        drawCommands.draw(this)
-      }
+    val bitmap = ImageBitmap(drawCommands.tileSize.width, drawCommands.tileSize.height)
+    CanvasDrawScope().draw(
+      Density(1f),
+      LayoutDirection.Ltr,
+      Canvas(bitmap),
+      drawCommands.tileSize.toSize(),
+    ) {
+      drawCommands.draw(this)
     }
-    return Bitmap.createBitmap(picture).asImageBitmap()
+    return bitmap
   }
 }
 
