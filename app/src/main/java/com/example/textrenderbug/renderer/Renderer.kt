@@ -38,7 +38,9 @@ class Renderer {
           }
         }
         .map { row ->
-          row.map { drawCommands -> coroutineScope.async { drawOnBitmap(drawCommands) } }
+          row.map { drawCommands ->
+            coroutineScope.async(Dispatchers.Main) { drawOnBitmap(drawCommands) }
+          }
         }
         .map { row -> row.map { it.await() } }
     }
